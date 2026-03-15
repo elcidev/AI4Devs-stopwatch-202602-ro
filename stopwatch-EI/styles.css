@@ -1,0 +1,143 @@
+:root {
+    --bg-color: #ffffff;
+    --display-bg: #e9ecff; /* Azul muy claro de la imagen */
+    --border-color: #333333; /* Gris oscuro de los bordes */
+    --text-color: #000000;
+    --start-btn: #00ff00; /* Verde brillante */
+    --clear-btn: #ff0000; /* Rojo brillante */
+    --stop-btn: #ffcc00;  /* Amarillo para el estado de Stop */
+    --border-width: 8px;   /* Grosor de borde según imagen */
+    --radius-main: 60px;  /* Bordes muy redondeados del display */
+    --radius-btn: 25px;   /* Bordes redondeados de botones */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.stopwatch-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Display Principal - Réplica de la imagen */
+.display-box {
+    background-color: var(--display-bg);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-main);
+    width: 100%;
+    padding: 20px 60px;
+    position: relative;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+}
+
+.time-text {
+    font-size: clamp(4rem, 18vw, 12rem);
+    color: var(--text-color);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.milliseconds {
+    position: absolute;
+    bottom: 30px;
+    right: 80px;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* Contenedor de botones */
+.controls {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn {
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-btn);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 500;
+    padding: 25px 0;
+    cursor: pointer;
+    width: 42%; /* Proporción similar a la imagen */
+    transition: filter 0.1s, transform 0.05s;
+    user-select: none;
+    outline: none;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    filter: brightness(0.9);
+}
+
+.btn-start {
+    background-color: var(--start-btn);
+}
+
+.btn-stop {
+    background-color: var(--stop-btn);
+}
+
+.btn-clear {
+    background-color: var(--clear-btn);
+}
+
+/* Vueltas (Opcional pero solicitado en requisitos iniciales) */
+.laps-container {
+    margin-top: 40px;
+    width: 90%;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 20px;
+    border-bottom: 2px solid #eee;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .display-box {
+        padding: 15px 20px;
+        border-radius: 40px;
+        min-height: 150px;
+    }
+    .milliseconds {
+        right: 20px;
+        bottom: 10px;
+    }
+    .controls {
+        gap: 15px;
+    }
+    .btn {
+        width: 48%;
+        padding: 15px 0;
+    }
+}
